@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microsecuencia Didáctica: Big Data</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1c2942;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #34d399;
+      --err: #fb7185;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.2);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #1e293b 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto; padding: 0.9rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; letter-spacing: 0.02em; color: var(--accent); }
+    nav a {
+      color: var(--text); text-decoration: none; font-size: 0.9rem;
+      margin-left: 1rem; opacity: 0.85; transition: 0.2s;
+    }
+    nav a:hover { opacity: 1; color: var(--accent); }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    section { margin-bottom: 4rem; scroll-margin-top: 5rem; }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(56,189,248,0.14), rgba(129,140,248,0.14));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+    }
+    .badge {
+      display: inline-block; padding: 0.3rem 0.75rem; border-radius: 999px;
+      background: rgba(56,189,248,0.15); color: var(--accent);
+      font-size: 0.8rem; font-weight: 600; margin-bottom: 1rem;
+    }
+    h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 1rem; }
+    h2 { font-size: 1.6rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+    h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); max-width: 760px; margin-bottom: 1.5rem; }
+
+    .objective-box {
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.2rem 1.4rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--accent); color: #082f49; font-weight: 700;
+      border: none; border-radius: 10px; padding: 0.7rem 1.2rem;
+      cursor: pointer; text-decoration: none; font-size: 0.92rem;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.92; }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem;
+    }
+    .section-tag {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent-2); font-weight: 700; margin-bottom: 0.35rem;
+    }
+
+    .scale-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+    .tab-btn {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.45rem 0.9rem; cursor: pointer; font-weight: 600;
+    }
+    .tab-btn.active { background: var(--accent); color: #082f49; border-color: var(--accent); }
+    .scale-output {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem; margin-top: 0.5rem;
+    }
+
+    .v-card { cursor: pointer; transition: border-color 0.2s, transform 0.2s; }
+    .v-card:hover, .v-card.active { border-color: var(--accent); transform: translateY(-2px); }
+    .v-letter {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: rgba(56,189,248,0.16); color: var(--accent);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; margin-bottom: 0.6rem;
+    }
+
+    .pipeline { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.25rem; }
+    .stage {
+      flex: 1 1 190px; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 12px; padding: 1rem;
+      cursor: pointer; transition: 0.2s;
+    }
+    .stage:hover, .stage.active { border-color: var(--ok); }
+    .arrow { font-size: 1.4rem; color: var(--accent); font-weight: 700; }
+
+    .sim-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+    }
+    .quiz-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .options { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
+    .opt-btn {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.45rem 0.9rem; cursor: pointer; font-size: 0.88rem;
+    }
+    .opt-btn.correct { background: rgba(52,211,153,0.2); border-color: var(--ok); color: var(--ok); }
+    .opt-btn.wrong { background: rgba(251,113,133,0.2); border-color: var(--err); color: var(--err); }
+    .feedback { font-size: 0.88rem; margin-top: 0.6rem; color: var(--muted); }
+
+    textarea {
+      width: 100%; margin-top: 0.6rem; padding: 0.75rem;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-family: inherit;
+    }
+
+    .channels {
+      background: linear-gradient(90deg, #0f172a, #1e1b4b);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    footer {
+      text-align: center; color: var(--muted); font-size: 0.85rem;
+      padding-top: 2rem; border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 680px) {
+      .arrow { display: none; }
+      nav a { margin-left: 0; margin-right: 0.8rem; }
+    }
+    @media print {
+      header, .btn, .sim-box { display: none; }
+      body { background: #fff; color: #000; }
+      .card, .hero, .objective-box { border: 1px solid #ccc; background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <div class="brand">⚡ Microsecuencia: Big Data</div>
+      <nav>
+        <a href="#inicio">1. Inicio</a>
+        <a href="#desarrollo">2. Desarrollo</a>
+        <a href="#cierre">3. Cierre</a>
+        <a href="#canales">Canales</a>
+        <a href="#referencias">Referencias</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / OBJETIVO -->
+    <section class="hero">
+      <span class="badge">Microsecuencia Didáctica Interactiva</span>
+      <h1>Fundamentos de <span style="color:var(--accent)">Big Data</span></h1>
+      <p class="subtitle">
+        Explora cómo los datos masivos pasan del byte al zettabyte, domina las 5 Vs y recorre el pipeline de arquitectura para tomar decisiones estratégicas con rigor técnico.
+      </p>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+        <a class="btn" href="#inicio">Iniciar recorrido</a>
+        <button class="btn btn-outline" type="button" onclick="window.print()">Imprimir / Guardar PDF (Cheat Sheet)</button>
+      </div>
+      <div class="objective-box">
+        <strong>🎯 Objetivo de aprendizaje:</strong>
+        El participante comprende los fundamentos de Big Data, identificando las 5 Vs (Volumen, Velocidad, Variedad, Veracidad, Valor) y el pipeline de datos, mediante la exploración de recursos multimedia y actividades prácticas aplicadas a la toma de decisiones estratégicas.
+      </div>
+    </section>
+
+    <!-- INICIO -->
+    <section id="inicio">
+      <div class="section-tag">Momento 1 · Medio Audiovisual</div>
+      <h2>Inicio (Motivación)</h2>
+      <p class="subtitle">
+        Cápsula audiovisual (3 min): <strong>“El estallido de los datos masivos: ¿Qué es Big Data?”</strong>. Enfoque: del byte al zettabyte, fuentes y caso real de impacto.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>🎬 Video inmersivo</h3>
+          <p style="color:var(--muted); margin-bottom:1rem;">
+            Sustituye este bloque por el enlace o iframe de tu video de ScreenPal o YouTube (3 minutos).
+          </p>
+          <div style="aspect-ratio:16/9; background:#020617; border:1px dashed var(--border); border-radius:12px; display:flex; align-items:center; justify-content:center; text-align:center; padding:1rem; color:var(--muted);">
+            Espacio para tu cápsula audiovisual<br/>(Gráficos animados de flujo de datos y caso real)
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📏 Explorador: Del byte al zettabyte</h3>
+          <p style="color:var(--muted);">Haz clic en cada escala para visualizar cuánto representan los datos:</p>
+          <div class="scale-tabs">
+            <button class="tab-btn active" type="button" onclick="showScale('mb', this)">MB / GB</button>
+            <button class="tab-btn" type="button" onclick="showScale('tb', this)">TB</button>
+            <button class="tab-btn" type="button" onclick="showScale('pb', this)">PB</button>
+            <button class="tab-btn" type="button" onclick="showScale('zb', this)">ZB</button>
+          </div>
+          <div class="scale-output" id="scale-output">
+            <strong>Megabyte / Gigabyte:</strong> Fotos, audios y documentos cotidianos. Un smartphone típico opera en decenas o cientos de GB.
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1.25rem;">
+        <h3>🧠 Actividad de inicio: Predicción previa</h3>
+        <p style="color:var(--muted); font-size:0.92rem;">
+          Anota tu hipótesis inicial sobre qué reto pesa más al escalar datos (por ejemplo, latencia en streaming vs. limpieza en origen).
+        </p>
+        <textarea id="pred-inicio" rows="2" placeholder="Escribe tu predicción en 1-2 líneas..."></textarea>
+        <div style="margin-top:0.6rem; display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+          <button class="btn" type="button" onclick="saveNote('pred-inicio', 'st-inicio')">Guardar nota</button>
+          <span id="st-inicio" style="font-size:0.85rem; color:var(--ok);"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESARROLLO -->
+    <section id="desarrollo">
+      <div class="section-tag">Momento 2 · Medio Impreso / Análisis Técnico</div>
+      <h2>Desarrollo: Las 5 Vs y Arquitectura Big Data</h2>
+      <p class="subtitle">
+        Ficha técnica e infografía de arquitectura de datos. Haz clic en cada tarjeta para explorar sus implicaciones técnicas.
+      </p>
+
+      <div class="grid">
+        <div class="card v-card active" onclick="selectV(this, 'Volumen', 'Escala masiva de datos (terabytes, petabytes o zettabytes) generados continuamente por transacciones, sensores y plataformas digitales.')">
+          <div class="v-letter">V1</div>
+          <h3>Volumen</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">Cantidad masiva de datos almacenados.</p>
+        </div>
+        <div class="card v-card" onclick="selectV(this, 'Velocidad', 'Rapidez con la que se generan, ingieren y procesan los datos (tiempo real o streaming) para responder a tiempo.')">
+          <div class="v-letter">V2</div>
+          <h3>Velocidad</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">Flujo continuo y tiempo real.</p>
+        </div>
+        <div class="card v-card" onclick="selectV(this, 'Variedad', 'Diversidad de formatos: datos estructurados (SQL), semiestructurados (JSON/logs) y no estructurados (audio, video, texto libre).')">
+          <div class="v-letter">V3</div>
+          <h3>Variedad</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">Estructurados y no estructurados.</p>
+        </div>
+        <div class="card v-card" onclick="selectV(this, 'Veracidad', 'Calidad, confiabilidad y limpieza del dato. Sin veracidad, el análisis produce decisiones sesgadas o erróneas.')">
+          <div class="v-letter">V4</div>
+          <h3>Veracidad</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">Calidad y confiabilidad.</p>
+        </div>
+        <div class="card v-card" onclick="selectV(this, 'Valor', 'Capacidad de transformar los datos procesados en conocimiento útil y decisiones estratégicas medibles.')">
+          <div class="v-letter">V5</div>
+          <h3>Valor</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">Impacto en la toma de decisiones.</p>
+        </div>
+      </div>
+
+      <div class="objective-box" id="v-detail">
+        <strong>Volumen:</strong> Escala masiva de datos (terabytes, petabytes o zettabytes) generados continuamente por transacciones, sensores y plataformas digitales.
+      </div>
+
+      <h3 style="margin-top:2.2rem;">Pipeline de Arquitectura Big Data</h3>
+      <div class="pipeline">
+        <div class="stage active" onclick="selectStage(this, 'Ingesta de datos: Captura información desde APIs, sensores IoT, bases de datos y redes sociales mediante lotes (batch) o flujo continuo (streaming).')">
+          <strong>1. Ingesta</strong><br/><span style="color:var(--muted); font-size:0.85rem;">Captura de fuentes</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="stage" onclick="selectStage(this, 'Almacenamiento (Data Lake): Guarda grandes volúmenes en formato nativo (estructurado y no estructurado) listo para múltiples usos.')">
+          <strong>2. Almacenamiento</strong><br/><span style="color:var(--muted); font-size:0.85rem;">Data Lake</span>
+        </div>
+        <div class="arrow">
