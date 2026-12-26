@@ -15,7 +15,7 @@
       --err: #fb7185;
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.2);
+      --border: rgba(148, 163, 184, 0.22);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,7 +29,7 @@
 
     header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(11, 17, 32, 0.85);
+      background: rgba(11, 17, 32, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -39,9 +39,10 @@
       flex-wrap: wrap;
     }
     .brand { font-weight: 800; letter-spacing: 0.02em; color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: 0.9rem; }
     nav a {
       color: var(--text); text-decoration: none; font-size: 0.9rem;
-      margin-left: 1rem; opacity: 0.85; transition: 0.2s;
+      opacity: 0.88; transition: 0.2s;
     }
     nav a:hover { opacity: 1; color: var(--accent); }
 
@@ -60,9 +61,9 @@
       font-size: 0.8rem; font-weight: 600; margin-bottom: 1rem;
     }
     h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 1rem; }
-    h2 { font-size: 1.6rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+    h2 { font-size: 1.6rem; margin-bottom: 0.5rem; }
     h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
-    .subtitle { color: var(--muted); max-width: 760px; margin-bottom: 1.5rem; }
+    .subtitle { color: var(--muted); max-width: 780px; margin-bottom: 1.5rem; }
 
     .objective-box {
       background: var(--surface);
@@ -170,7 +171,6 @@
 
     @media (max-width: 680px) {
       .arrow { display: none; }
-      nav a { margin-left: 0; margin-right: 0.8rem; }
     }
     @media print {
       header, .btn, .sim-box { display: none; }
@@ -307,4 +307,250 @@
         <div class="stage" onclick="selectStage(this, 'Almacenamiento (Data Lake): Guarda grandes volúmenes en formato nativo (estructurado y no estructurado) listo para múltiples usos.')">
           <strong>2. Almacenamiento</strong><br/><span style="color:var(--muted); font-size:0.85rem;">Data Lake</span>
         </div>
-        <div class="arrow">
+        <div class="arrow">→</div>
+        <div class="stage" onclick="selectStage(this, 'Procesamiento (Hadoop / Spark): Distribuye cálculos en clústeres para limpiar, transformar y analizar millones de registros en paralelo.')">
+          <strong>3. Procesamiento</strong><br/><span style="color:var(--muted); font-size:0.85rem;">Hadoop / Spark</span>
+        </div>
+        <div class="arrow">→</div>
+        <div class="stage" onclick="selectStage(this, 'Analítica: Convierte datos procesados en dashboards, modelos predictivos y decisiones estratégicas de negocio.')">
+          <strong>4. Analítica</strong><br/><span style="color:var(--muted); font-size:0.85rem;">Decisiones e impacto</span>
+        </div>
+      </div>
+      <div class="scale-output" id="stage-detail" style="margin-top:1rem;">
+        <strong>Ingesta de datos:</strong> Captura información desde APIs, sensores IoT, bases de datos y redes sociales mediante lotes (batch) o flujo continuo (streaming).
+      </div>
+
+      <div class="card" style="margin-top:1.5rem;">
+        <h3>🛠️ Actividad de desarrollo: Empareja caso → Arquitectura / V</h3>
+        <p style="color:var(--muted); font-size:0.92rem;">
+          Selecciona el componente más adecuado para cada escenario técnico:
+        </p>
+
+        <div class="quiz-item" style="margin-top:0.9rem;">
+          <strong>Caso A:</strong> 50,000 eventos/seg de telemetría con picos inesperados.
+          <div class="options">
+            <button class="opt-btn" type="button" onclick="checkQuiz(this, true, 'd1', 'Correcto: priorizas Ingesta en streaming + Velocidad.')">Ingesta streaming + Velocidad</button>
+            <button class="opt-btn" type="button" onclick="checkQuiz(this, false, 'd1', 'Revisa: un reporte mensual no resuelve picos en tiempo real.')">Reporte batch mensual</button>
+          </div>
+          <div class="feedback" id="d1"></div>
+        </div>
+
+        <div class="quiz-item">
+          <strong>Caso B:</strong> Conservar JSON, CSV, logs y audios sin perder esquema original antes de modelar.
+          <div class="options">
+            <button class="opt-btn" type="button" onclick="checkQuiz(this, false, 'd2', 'El cubo OLAP suele exigir esquemas más rígidos previos.')">Cubo OLAP rígido</button>
+            <button class="opt-btn" type="button" onclick="checkQuiz(this, true, 'd2', 'Exacto: el Data Lake almacena en formato nativo y apoya la Variedad.')">Data Lake + Variedad</button>
+          </div>
+          <div class="feedback" id="d2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CIERRE -->
+    <section id="cierre">
+      <div class="section-tag">Momento 3 · Medio Digital Interactivo</div>
+      <h2>Cierre: Simulador de Clasificación y Análisis de Datos</h2>
+      <p class="subtitle">
+        Clasifica fuentes, asocia variables a las 5 Vs y resuelve el caso de toma de decisiones con retroalimentación inmediata.
+      </p>
+
+      <div class="sim-box">
+        <div class="quiz-item">
+          <strong>Reto 1 (Clasificación):</strong> ¿Cómo se clasifica una base de datos de facturas en SQL con filas y columnas fijas?
+          <div class="options">
+            <button class="opt-btn" type="button" onclick="checkQuiz(this, true, 'f1', 'Correcto: tiene esquema tabular fijo, por eso es un dato estructurado.')">Estructurada</button>
+            <button class="opt-btn" type="button" onclick="checkQuiz(this, false, 'f1', 'Incorrecto: los datos no estructurados son audios, videos o texto libre sin tablas fijas.')">No estructurada</button>
+          </div>
+          <div class="feedback" id="f1"></div>
+        </div>
+
+        <div class="quiz-item">
+          <strong>Reto 2 (Clasificación):</strong> Los audios de soporte técnico y videos de cámaras de seguridad corresponden a:
+          <div class="options">
+            <button class="opt-btn" type="button" onclick="checkQuiz(this, false, 'f2', 'Revisa: audio y video no siguen un esquema rígido de filas y columnas.')">Estructurada</button>
+            <button class="opt-btn" type="button" onclick="checkQuiz(this, true, 'f2', 'Exacto: requieren procesamiento especializado (ej. Data Lake + analítica avanzada).')">No estructurada</button>
+          </div>
+          <div class="feedback" id="f2"></div>
+        </div>
+
+        <div class="quiz-item">
+          <strong>Reto 3 (5 Vs):</strong> Llegan datos con registros duplicados, errores de formato y sensores descalibrados. ¿Qué <em>V</em> está comprometida?
+          <div class="options">
+            <button class="opt-btn" type="button" onclick="checkQuiz(this, false, 'f3', 'El volumen mide cantidad, no calidad ni confiabilidad.')">Volumen</button>
+            <button class="opt-btn" type="button" onclick="checkQuiz(this, true, 'f3', '¡Bien! La veracidad asegura que los datos sean confiables antes de tomar decisiones.')">Veracidad</button>
+            <button class="opt-btn" type="button" onclick="checkQuiz(this, false, 'f3', 'La velocidad refiere a la rapidez de llegada o procesamiento.')">Velocidad</button>
+          </div>
+          <div class="feedback" id="f3"></div>
+        </div>
+
+        <div class="quiz-item">
+          <strong>Reto 4 (Decisión estratégica):</strong> Un dashboard muestra una caída brusca de ventas, pero solo incluye el 40% de las tiendas. ¿Cuál es la mejor decisión?
+          <div class="options">
+            <button class="opt-btn" type="button" onclick="checkQuiz(this, false, 'f4', 'Riesgoso: decidir con datos incompletos compromete la veracidad y puede generar pérdidas.')">Recortar presupuesto de inmediato</button>
+            <button class="opt-btn" type="button" onclick="checkQuiz(this, true, 'f4', 'Excelente criterio: validar la cobertura e ingesta antes de ejecutar acciones estratégicas.')">Validar ingesta y completar el flujo antes de decidir</button>
+          </div>
+          <div class="feedback" id="f4"></div>
+        </div>
+
+        <div id="score-box" style="margin-top:1rem; font-weight:700; color:var(--accent);">
+          Puntuación actual: 0 / 6
+        </div>
+
+        <div style="margin-top:1rem; display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
+          <button class="btn" type="button" onclick="generateCode()">Generar código para Moodle</button>
+          <button class="btn btn-outline" type="button" onclick="copyCode()">Copiar código</button>
+          <button class="btn btn-outline" type="button" onclick="resetProgress()">Reiniciar</button>
+          <span id="moodle-code" style="font-family:monospace; color:var(--ok); font-weight:700;"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CANALES MULTIMEDIA -->
+    <section id="canales">
+      <div class="channels">
+        <div class="section-tag" style="text-align:center;">Los tres canales multimedia de la microsecuencia</div>
+        <div class="grid" style="margin-top:1rem;">
+          <div class="card">
+            <h3>▶️ Medio Audiovisual</h3>
+            <p style="color:var(--muted); font-size:0.9rem;">Video corto (3 min) y caso práctico animado.</p>
+          </div>
+          <div class="card">
+            <h3>📄 Medio Impreso</h3>
+            <p style="color:var(--muted); font-size:0.9rem;">Ficha técnica, infografía de las 5 Vs y Cheat Sheet PDF.</p>
+          </div>
+          <div class="card">
+            <h3>💻 Medio Digital Interactivo</h3>
+            <p style="color:var(--muted); font-size:0.9rem;">Simulador interactivo, dashboard y quiz con feedback inmediato.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFERENCIAS -->
+    <section id="referencias">
+      <div class="section-tag">Fuentes y documentación</div>
+      <h2>Referencias y recursos recomendados</h2>
+      <div class="card">
+        <ul style="padding-left:1.2rem; display:grid; gap:0.65rem; color:var(--muted);">
+          <li>
+            <strong style="color:var(--text);">Apache Hadoop (Documentación oficial):</strong>
+            <a href="https://hadoop.apache.org/" target="_blank" rel="noopener" style="color:var(--accent);">hadoop.apache.org</a>
+            — Framework de procesamiento distribuido y almacenamiento en clústeres.
+          </li>
+          <li>
+            <strong style="color:var(--text);">Apache Spark (Documentación oficial):</strong>
+            <a href="https://spark.apache.org/docs/latest/" target="_blank" rel="noopener" style="color:var(--accent);">spark.apache.org</a>
+            — Motor unificado para analítica a gran escala, streaming y SQL.
+          </li>
+          <li>
+            <strong style="color:var(--text);">NIST Big Data Public Working Group (Definiciones de referencia):</strong>
+            <a href="https://www.nist.gov/itl/ssd/information-systems-group/big-data-public-working-group" target="_blank" rel="noopener" style="color:var(--accent);">nist.gov</a>
+            — Marco conceptual de arquitecturas y roles de datos.
+          </li>
+          <li>
+            <strong style="color:var(--text);">Material del curso (completar con tus enlaces):</strong>
+            Cápsula en ScreenPal / YouTube, ficha técnica PDF y actividad complementaria en Genially.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      Microsecuencia Didáctica: Big Data · Lista para publicar en GitHub Pages e integrar en Moodle
+    </footer>
+  </main>
+
+  <script>
+    const scales = {
+      mb: "<strong>Megabyte / Gigabyte:</strong> Fotos, audios y documentos cotidianos. Un smartphone típico opera en decenas o cientos de GB.",
+      tb: "<strong>Terabyte (1,000 GB):</strong> Bases de datos empresariales medianas, catálogos multimedia y respaldos corporativos.",
+      pb: "<strong>Petabyte (1,000 TB):</strong> Millones de horas de video en streaming, logs masivos bancarios o datos satelitales.",
+      zb: "<strong>Zettabyte (1,000 millones de TB):</strong> Escala global del tráfico y los datos generados cada año en internet e IoT."
+    };
+
+    function showScale(key, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('scale-output').innerHTML = scales[key];
+    }
+
+    function selectV(card, title, text) {
+      document.querySelectorAll('.v-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+      document.getElementById('v-detail').innerHTML = `<strong>${title}:</strong> ${text}`;
+    }
+
+    function selectStage(stage, text) {
+      document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+      stage.classList.add('active');
+      document.getElementById('stage-detail').innerHTML = text;
+    }
+
+    const totalQuestions = 6;
+    const correctAnswers = new Set();
+    let lastCode = "";
+
+    function checkQuiz(btn, isCorrect, feedbackId, msg) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+      btn.classList.add(isCorrect ? 'correct' : 'wrong');
+
+      const fb = document.getElementById(feedbackId);
+      fb.textContent = msg;
+      fb.style.color = isCorrect ? 'var(--ok)' : 'var(--err)';
+
+      if (isCorrect) {
+        correctAnswers.add(feedbackId);
+      } else {
+        correctAnswers.delete(feedbackId);
+      }
+      document.getElementById('score-box').textContent = `Puntuación actual: ${correctAnswers.size} / ${totalQuestions}`;
+    }
+
+    function saveNote(textareaId, statusId) {
+      const el = document.getElementById(textareaId);
+      localStorage.setItem(textareaId, el.value);
+      document.getElementById(statusId).textContent = "Guardado en este navegador.";
+    }
+
+    function generateCode() {
+      const pts = correctAnswers.size;
+      const note = (localStorage.getItem("pred-inicio") || "").trim();
+      const base = `${pts}-${note.length}`;
+      let hash = 0;
+      for (let i = 0; i < base.length; i++) hash = (hash * 31 + base.charCodeAt(i)) % 99999;
+      lastCode = `BD-${pts}of${totalQuestions}-${String(hash).padStart(5, "0")}`;
+      document.getElementById("moodle-code").textContent = `Código: ${lastCode}`;
+    }
+
+    function copyCode() {
+      if (!lastCode) {
+        generateCode();
+      }
+      if (navigator.clipboard && lastCode) {
+        navigator.clipboard.writeText(lastCode).then(() => {
+          document.getElementById("moodle-code").textContent = `Copiado: ${lastCode}`;
+        }).catch(() => {
+          document.getElementById("moodle-code").textContent = `Código: ${lastCode}`;
+        });
+      }
+    }
+
+    function resetProgress() {
+      correctAnswers.clear();
+      lastCode = "";
+      document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+      document.querySelectorAll('.feedback').forEach(f => { f.textContent = ""; });
+      document.getElementById('score-box').textContent = `Puntuación actual: 0 / ${totalQuestions}`;
+      document.getElementById('moodle-code').textContent = "";
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const saved = localStorage.getItem("pred-inicio");
+      if (saved && document.getElementById("pred-inicio")) {
+        document.getElementById("pred-inicio").value = saved;
+      }
+    });
+  </script>
+</body>
+</html>
